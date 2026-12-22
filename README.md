@@ -1,5 +1,7 @@
 # GsMaker
 
+Unificando minhas ferramentas de criação de thumbs e animações relacionadas a Minecraft.
+
 O GsThumbMaker e o GsAnimMaker em um site só, com uma tela inicial para escolher o editor.
 
 - **GsThumbMaker** (`thumb/`): thumbnails em PNG ou JPG. [Guia](docs/thumb.md)
