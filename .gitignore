@@ -1,0 +1,9 @@
+# texturas tiradas do jar do Minecraft (propriedade da Mojang): geradas localmente, não publicar
+js/mc-textures.js
+# skin usada como padrão ao gerar as texturas
+skin.png
+# vídeos de referência
+Exemplos/
+
+# APK gerado pelo android\build.ps1 (vai nos Releases do GitHub)
+android/build/

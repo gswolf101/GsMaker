@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GsMaker · thumbs e animações de Minecraft</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0e10">
+<meta name="description" content="Escolha entre o GsThumbMaker (thumbnails) e o GsAnimMaker (animações) no estilo Minecraft, direto no navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<header class="brand"><img src="img/face.png" alt="">Gs<b>Maker</b></header>
+
+<main>
+  <h1>O que você vai criar <span>hoje?</span></h1>
+  <p class="sub">Dois editores no estilo Minecraft, direto no navegador.</p>
+
+  <div class="stage">
+    <canvas class="skin" id="skin" width="16" height="32" role="img" aria-label="Skin do GsWolf101"></canvas>
+    <nav class="cards" aria-label="Editores">
+      <a class="card" href="thumb/index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zm2 2v9.6l4-4 3 3 4-5 3 4V6zm3 1.5a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6z"/></svg>
+        <h2>GsThumb<b>Maker</b></h2>
+        <p>Monte a cena em 3D, ponha texto e efeitos e exporte em PNG ou JPG.</p>
+        <span class="go">Criar thumb →</span>
+      </a>
+      <a class="card" href="anim/index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zm2 2v12h12V6zm3 2l7 4-7 4z"/></svg>
+        <h2>GsAnim<b>Maker</b></h2>
+        <p>Anime com linha do tempo e exporte em MP4, WebM ou GIF.</p>
+        <span class="go">Criar animação →</span>
+      </a>
+    </nav>
+  </div>
+</main>
+
+<footer><img src="img/face.png" alt="">feito por GsWolf101</footer>
+
+<script>
+// boneco de frente, montado a partir da skin (64×64): [origem x, y, largura, altura, destino x, y]
+(function () {
+  const PARTES = [
+    [8, 8, 8, 8, 4, 0], [20, 20, 8, 12, 4, 8], [44, 20, 4, 12, 0, 8], [36, 52, 4, 12, 12, 8], [4, 20, 4, 12, 4, 20], [20, 52, 4, 12, 8, 20],
+    // camada de fora (chapéu, casaco, mangas e calça)
+    [40, 8, 8, 8, 4, 0], [20, 36, 8, 12, 4, 8], [44, 36, 4, 12, 0, 8], [52, 52, 4, 12, 12, 8], [4, 36, 4, 12, 4, 20], [4, 52, 4, 12, 8, 20]
+  ];
+  const img = new Image();
+  img.onload = () => {
+    const g = document.getElementById('skin').getContext('2d');
+    for (const [sx, sy, w, h, dx, dy] of PARTES) g.drawImage(img, sx, sy, w, h, dx, dy, w, h);
+  };
+  img.src = 'img/skin-padrao.png';
+})();
+</script>
+</body>
+</html>
