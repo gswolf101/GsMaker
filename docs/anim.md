@@ -39,7 +39,7 @@ O editor abre com uma cena pronta (céu, plataforma, o jogador, um bloco ? e o t
 1. Selecione o jogador no palco e abra a aba **Animar** (primeiro ícone da esquerda) para aplicar uma ação pronta, ou mexa nele com o cursor em outro tempo.
 2. Aperte **▶** (ou Espaço) para ver.
 3. Clique na régua da linha do tempo, ou arraste o cursor vermelho, para ir a qualquer momento.
-4. Clique em **🎬 Exportar vídeo** (no topo).
+4. Clique em **Exportar vídeo** (no topo).
 
 O ícone de pasta (**Arquivo**, no topo) guarda **Novo projeto**, **Abrir**, **Salvar** e **Salvar PNG do quadro**. Novo volta para a cena inicial, sem animação.
 
@@ -55,17 +55,17 @@ Linha de cima (tocar e tempo):
 | tempo | onde está o cursor (em segundos) |
 | "de 5 s" | duração total da animação (até 120 s) |
 | 24 / 30 / 60 fps | quadros por segundo do vídeo |
-| 🔁 | repetir ao tocar |
+| Repetir | repetir ao tocar |
 
 Linha de baixo (quadros-chave):
 
 | Controle | O que faz |
 | --- | --- |
 | **◆ Marcar** | grava um quadro-chave do selecionado com tudo como está agora |
-| **✕ Tirar marca** | apaga o quadro-chave clicado (ou o do selecionado bem no cursor) |
+| **Tirar marca** | apaga o quadro-chave clicado (ou o do selecionado bem no cursor) |
 | **Chegar até aqui** | como o movimento chega até esse quadro-chave: suave, linear, com elástico... |
 | **● Marcar ao mexer** | ligado: mover, girar ou mudar a pose de algo já cria o quadro-chave sozinho. Desligado: dá para arrumar a cena sem criar quadros |
-| **👁 Visão livre se move no vídeo** | ligado: a visão livre também anima (veja abaixo; os objetos 🎥 câmera animam sempre). Desligado: ela fica parada onde você deixou |
+| **Visão livre se move no vídeo** | ligado: a visão livre também anima (veja abaixo; os objetos câmera animam sempre). Desligado: ela fica parada onde você deixou |
 
 Embaixo ficam as linhas: uma para a visão livre e uma para cada camada (os objetos câmera também têm a sua). Cada **◆** é um quadro-chave.
 
@@ -85,15 +85,15 @@ Aba **Animar**. As ações começam **onde está o cursor**. A duração de cada
 
 | Ação | O que faz |
 | --- | --- |
-| 🚶 Andar / 🏃 Correr | balança braços e pernas e anda para a frente, na direção em que o personagem olha |
-| ⤴️ Pular | sobe e desce, com os braços abrindo |
-| 👋 Acenar | levanta o braço direito e balança |
-| ⚔️ Atacar | golpe com o braço direito, com giro do tronco |
-| 🕺 Dançar | braços alternando, corpo balançando e quicando |
-| 🎉 Comemorar | braços para cima e pulinhos |
-| 👀 Olhar em volta | a cabeça vira para um lado e para o outro |
-| 👉 Apontar | estica o braço para a frente e volta |
-| 😵 Cair | tomba para trás e fica no chão |
+| Andar / Correr | balança braços e pernas e anda para a frente, na direção em que o personagem olha |
+| Pular | sobe e desce, com os braços abrindo |
+| Acenar | levanta o braço direito e balança |
+| Atacar | golpe com o braço direito, com giro do tronco |
+| Dançar | braços alternando, corpo balançando e quicando |
+| Comemorar | braços para cima e pulinhos |
+| Olhar em volta | a cabeça vira para um lado e para o outro |
+| Apontar | estica o braço para a frente e volta |
+| Cair | tomba para trás e fica no chão |
 
 Mobs de quatro patas (porco, vaca, lobo, cavalo…) andam e correm mexendo as patas em pares.
 
@@ -111,7 +111,7 @@ Depois de andar ou girar, o personagem **continua de onde parou**: os quadros-ch
 
 ### Objeto câmera (igual ao Mine-imator)
 
-Clique em **+ 🎥 Câmera**, no canto de cima do palco. Uma câmera entra na cena **exatamente onde você está olhando**, e a visão passa a ser a dela (moldura amarela no palco). Olhando por ela:
+Clique em **+ Câmera**, no canto de cima do palco. Uma câmera entra na cena **exatamente onde você está olhando**, e a visão passa a ser a dela (moldura amarela no palco). Olhando por ela:
 
 | Comando | O que faz |
 | --- | --- |
@@ -134,7 +134,7 @@ Com **● Marcar ao mexer** ligado, cada lugar por onde você leva a câmera vir
 
 A visão de trabalho (a de quando não há câmera escolhida) **não anima** por padrão. Você pode girar e aproximar à vontade, e o vídeo sai do jeito que está na tela.
 
-Para ela se mexer no vídeo, ligue **👁 Visão livre se move no vídeo**. A partir daí:
+Para ela se mexer no vídeo, ligue **Visão livre se move no vídeo**. A partir daí:
 
 - mover a visão (arrastar, roda do mouse, WASD) num tempo diferente de 0 grava quadros-chave na linha "Visão livre";
 - as ações dela ficam na aba **Animar**: aproximar, afastar, girar em volta (¼ de volta), volta completa, subir olhando de cima e tremor.
@@ -155,14 +155,14 @@ Desligar a opção mantém os quadros-chave guardados, só que ignorados.
   | Pulo (sem transição) | troca de uma vez, sem movimento |
 
 - **Arraste um ◆** para mudar o tempo dele. Ele encaixa nos quadros do fps escolhido.
-- **Del** (ou 🗑) apaga o ◆ selecionado.
+- **Del** (ou o botão de lixeira) apaga o ◆ selecionado.
 - **Duplo clique** numa linha cria um ◆ ali, com tudo como está.
 - Clicar no **nome da linha** seleciona a camada no palco.
 - Desfazer (Ctrl+Z) também desfaz mudanças na animação.
 
 ## Exportar
 
-**🎬 Exportar vídeo**, no topo ou na linha do tempo:
+**Exportar vídeo**, no topo:
 
 | Formato | Para quê | Opções |
 | --- | --- | --- |
@@ -207,6 +207,8 @@ Funciona, mas a linha do tempo fica apertada. No computador é bem mais confort�
 - Exportar no celular depende do navegador. O GIF funciona em todos. Se o navegador não gravar MP4 ou WebM, o site avisa.
 
 ## Atalhos
+
+O botão **Ajuda** (barra da direita) ou a tecla **?** mostra esta lista dentro do editor. A linha de dica embaixo do palco muda conforme o que você está fazendo.
 
 | Tecla | Ação |
 | --- | --- |

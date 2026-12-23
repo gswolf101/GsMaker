@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GsSkinMaker</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0e0e10">
+<meta name="description" content="Editor de skins de Minecraft: pinte em 3D ou na textura, isole partes do corpo e faces, e use a skin direto no GsThumb e no GsAnim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/skin.css">
+</head>
+<body class="tab-tools">
+<header class="topbar">
+  <a class="brand" href="../index.html" title="Voltar para a tela inicial"><img src="../img/face.png" alt="">GsSkin<b>Maker</b></a>
+  <div class="tb-group">
+    <button id="btnUndo" title="Desfazer (Ctrl+Z)">↶</button>
+    <button id="btnRedo" title="Refazer (Ctrl+Y)">↷</button>
+  </div>
+  <div class="tb-group tb-end">
+    <button id="btnFile" class="file-btn" title="Arquivo: nova, abrir PNG, nick, baixar PNG" aria-haspopup="menu" aria-expanded="false"><i data-icon="folder"></i><span class="lbl">Arquivo</span></button>
+    <button id="btnSave" class="primary" title="Guarda na biblioteca (aparece no GsThumb e no GsAnim)">Salvar</button>
+  </div>
+  <div class="file-menu" id="fileMenu" role="menu" hidden>
+    <button id="btnNew" role="menuitem" title="Começar de novo"><i data-icon="file"></i>Nova skin</button>
+    <button id="btnOpen" role="menuitem" title="Abrir uma skin PNG do computador ou do celular"><i data-icon="open"></i>Abrir PNG…</button>
+    <button id="btnNick" role="menuitem" title="Buscar a skin pelo nick (precisa de internet)"><i data-icon="search"></i>Pegar pelo nick…</button>
+    <hr>
+    <button id="btnPng" role="menuitem" title="Baixa o arquivo PNG da skin"><i data-icon="download"></i>Baixar PNG</button>
+  </div>
+</header>
+
+<main class="work">
+  <section class="views">
+    <div class="view3d" id="wrap3d">
+      <canvas id="c3d"></canvas>
+      <div class="viewbar" id="viewBar">
+        <button data-v="front">Frente</button><button data-v="back">Costas</button><button data-v="left">Esq.</button><button data-v="right">Dir.</button><button data-v="top">Topo</button>
+        <button id="btnSpin" title="Girar sozinho">⟳</button>
+      </div>
+      <div class="hintbar" id="hint3d"></div>
+    </div>
+    <div class="view2d" id="wrap2d">
+      <canvas id="c2d" width="512" height="512"></canvas>
+      <div class="coord" id="coord">—</div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="tools" class="on">Pintar</button>
+    <button data-tab="parts">Partes e faces</button>
+    <button data-tab="lib">Minhas skins</button>
+  </nav>
+
+  <aside class="side side-l" id="panelTools">
+    <h3>Ferramenta</h3>
+    <div class="tools" id="tools">
+      <button data-tool="pencil" class="on" title="Lápis (B)"><i data-icon="pencil"></i><span>Lápis</span></button>
+      <button data-tool="eraser" title="Borracha (E)"><i data-icon="eraser"></i><span>Borracha</span></button>
+      <button data-tool="bucket" title="Balde de tinta (G)"><i data-icon="bucket"></i><span>Balde</span></button>
+      <button data-tool="picker" title="Conta-gotas (I)"><i data-icon="picker"></i><span>Pegar cor</span></button>
+      <button data-tool="dark" title="Escurecer (D)"><i data-icon="darken"></i><span>Escurecer</span></button>
+      <button data-tool="light" title="Clarear (L)"><i data-icon="lighten"></i><span>Clarear</span></button>
+    </div>
+    <label class="row">Cor <input type="color" id="color" value="#3a8dde"><input type="text" id="hex" value="#3a8dde" maxlength="7" spellcheck="false"></label>
+    <div class="palette" id="palette"></div>
+    <label class="row col"><span>Tamanho do pincel: <b id="sizeV">1</b> px</span><input type="range" id="size" min="1" max="4" value="1"></label>
+    <label class="row col"><span>Força de escurecer e clarear: <b id="strV">15</b>%</span><input type="range" id="str" min="3" max="40" value="15"></label>
+    <h3>Pintar em</h3>
+    <div class="seg" id="layerSeg">
+      <button data-layer="base" class="on">Camada de dentro</button>
+      <button data-layer="over">Camada de fora</button>
+    </div>
+    <p class="note">A camada de fora é a "roupa por cima" (chapéu, casaco, mangas). Ela é um pouco maior que o corpo.</p>
+    <label class="chk"><input type="checkbox" id="mirror"> Espelhar na mesma face (simetria)</label>
+    <label class="chk"><input type="checkbox" id="lockMask" checked> Pintar só no que está visível</label>
+    <h3>Corpo</h3>
+    <label class="chk"><input type="checkbox" id="slim"> Braços finos (Alex)</label>
+    <div class="btns">
+      <button id="btnCopyArm" title="Copia o braço direito para o esquerdo, espelhado">Braço D → E</button>
+      <button id="btnCopyLeg" title="Copia a perna direita para a esquerda, espelhada">Perna D → E</button>
+    </div>
+    <div class="btns"><button id="btnClearPart" title="Apaga a pintura da parte escolhida (ou de tudo)">Limpar parte</button></div>
+  </aside>
+
+  <aside class="side side-r" id="panelParts">
+    <h3>Parte do corpo</h3>
+    <p class="note">Escolha uma parte para ver <b>só ela</b>. A câmera aproxima e a pintura fica restrita a ela.</p>
+    <div class="partgrid" id="partGrid"></div>
+    <h3>Faces <span class="sm" id="faceOf"></span></h3>
+    <p class="note">Marque as faces que devem aparecer. Desmarcar esconde a face e trava a pintura nela.</p>
+    <div class="facegrid" id="faceGrid"></div>
+    <div class="btns">
+      <button id="faceAll">Todas</button><button id="faceNone">Nenhuma</button><button id="faceInv">Inverter</button>
+    </div>
+    <h3>Camadas visíveis</h3>
+    <label class="chk"><input type="checkbox" id="showBase" checked> Camada de dentro (pele)</label>
+    <label class="chk"><input type="checkbox" id="showOver" checked> Camada de fora (roupa)</label>
+    <label class="chk"><input type="checkbox" id="regions"> Mostrar contorno das faces na textura</label>
+    <h3>Fundo</h3>
+    <select id="bg"><option value="dark">Escuro</option><option value="light">Claro</option><option value="green">Verde (chroma)</option><option value="sky">Céu</option></select>
+  </aside>
+
+  <aside class="side side-lib" id="panelLib">
+    <h3>Minhas skins</h3>
+    <p class="note">Guardadas neste navegador. Aparecem no GsThumb e no GsAnim, na aba Jogador.</p>
+    <label class="row col">Nome <input type="text" id="skinName" value="Minha skin" maxlength="40"></label>
+    <div class="btns">
+      <a class="btn" id="goThumb" href="../thumb/index.html">Usar no GsThumb →</a>
+      <a class="btn" id="goAnim" href="../anim/index.html">Usar no GsAnim →</a>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="filePick" accept="image/png,image/*" hidden>
+
+<script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+<script>window.THREE || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>')</script>
+<script src="../js/icons.js"></script>
+<script src="../js/mc-paths.js"></script>
+<script src="../js/mc-textures.js" onerror="window.MC_TEX = null"></script>
+<script src="../js/pixel.js"></script>
+<script src="../js/skinlib.js"></script>
+<script src="js/skin.js"></script>
+</body>
+</html>

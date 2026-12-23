@@ -37,7 +37,7 @@ Também dá para baixar o repositório e abrir o `index.html` direto no navegado
 3. **Arraste as setas** para mover e **os anéis** para girar.
 4. **Arraste no vazio** para girar a câmera. A roda do mouse dá zoom.
 5. Use os ícones da esquerda para adicionar mais coisas: Jogador, Blocos, Mobs, Itens, Texto, Imagem, Luz e Fundo.
-6. Clique em **Exportar PNG** (ou **JPG**) no topo.
+6. Clique em **Exportar PNG** no topo. O JPG fica no menu **Arquivo** (ícone de pasta).
 
 O projeto é salvo sozinho no navegador. Ao voltar, ele está como você deixou.
 
@@ -85,7 +85,7 @@ O projeto é salvo sozinho no navegador. Ao voltar, ele está como você deixou.
   - a quantidade, o tamanho e a altura das nuvens;
   - o clima (chuva ou neve) e o brilho no horizonte;
   - as cores, em "Usar minhas cores".
-- O botão "🎲 Sortear de novo" redistribui nuvens e estrelas.
+- O botão "Sortear de novo" redistribui nuvens e estrelas.
 
 **Camadas**
 - Cada coisa é uma camada, com visibilidade, opacidade, ordem (▲▼), duplicar e apagar.
@@ -108,6 +108,7 @@ O projeto é salvo sozinho no navegador. Ao voltar, ele está como você deixou.
 
 ## Salvar, abrir e exportar
 
+- Novo, Abrir, Salvar e JPG ficam no menu **Arquivo** (ícone de pasta, no topo).
 - **Salvar** baixa um arquivo `.thumb.json` com tudo, inclusive skins e imagens. **Abrir** carrega esse arquivo.
 - **Novo** começa do zero.
 - **Exportar PNG** sai sempre no tamanho cheio do formato, mesmo que a prévia na tela seja menor.
@@ -140,6 +141,8 @@ Também dá para usar as texturas do seu próprio jogo:
 Esse arquivo contém texturas da Mojang e fica fora do repositório (`.gitignore`). Ele é só para uso pessoal.
 
 ## Atalhos
+
+O botão **Ajuda** (barra da direita) ou a tecla **?** mostra esta lista dentro do editor. A linha de dica embaixo do palco muda conforme o que você está fazendo.
 
 | Tecla | Ação |
 | --- | --- |

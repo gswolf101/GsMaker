@@ -204,7 +204,7 @@ window.ANIM = api => {
       tr[p] = [...before, ...mid.sort((a, c) => a[0] - c[0]), ...after];
     }
     selKey = null; resync(); api.markDirty(); api.commit();
-    if (!quiet) toast(`${action.name.replace(/^\S+\s/, '')}: ${(t1 - t0).toFixed(1)} s a partir de ${t0.toFixed(2)} s`);
+    if (!quiet) toast(`${action.name}: ${(t1 - t0).toFixed(1)} s a partir de ${t0.toFixed(2)} s`);
   }
   let quiet = false;
   const ALL_ACTIONS = () => [...CHAR, ...OBJ3D, ...TWO_D, ...CAMERA, ...CAMOBJ];
@@ -235,23 +235,23 @@ window.ANIM = api => {
   const sizeKey = L => L.type === 'image' ? 'scale' : 'size';
 
   const CHAR = [
-    { id: 'andar', name: '🚶 Andar', dur: 2, shift: ['x', 'z'], run: c => gait(c, 0.8, 32, 1.4) },
-    { id: 'correr', name: '🏃 Correr', dur: 1.5, shift: ['x', 'z'], run: c => gait(c, 0.5, 62, 4) },
-    { id: 'pular', name: '⤴️ Pular', dur: 0.8, run: c => {
+    { id: 'andar', name: 'Andar', dur: 2, shift: ['x', 'z'], run: c => gait(c, 0.8, 32, 1.4) },
+    { id: 'correr', name: 'Correr', dur: 1.5, shift: ['x', 'z'], run: c => gait(c, 0.5, 62, 4) },
+    { id: 'pular', name: 'Pular', dur: 0.8, run: c => {
       const y = c.base('y'); c.put('y', c.t0, y); c.put('y', c.t0 + c.d * 0.45, y + 1.25, 'saida'); c.put('y', c.t1, y, 'entrada');
       if (has(c, 'rArm')) for (const [p, s] of [['pose.rArm.2', -1], ['pose.lArm.2', 1]]) { const b = c.base(p); c.put(p, c.t0, b); c.put(p, c.t0 + c.d * 0.45, b + s * 70); c.put(p, c.t1, b); }
       for (const [leg] of legPairs(c)) { const p = `pose.${leg}.0`, b = c.base(p); c.put(p, c.t0, b); c.put(p, c.t0 + c.d * 0.45, b + 20); c.put(p, c.t1, b); }
     } },
-    { id: 'acenar', name: '👋 Acenar', dur: 2, need: 'rArm', run: c => {
+    { id: 'acenar', name: 'Acenar', dur: 2, need: 'rArm', run: c => {
       const p = 'pose.rArm.2', b = c.base(p), n = Math.max(3, Math.round(c.d / 0.25));
       for (let i = 0; i <= n; i++) c.put(p, c.t0 + c.d * i / n, i === 0 || i === n ? b : (i % 2 ? -165 : -130));
     } },
-    { id: 'atacar', name: '⚔️ Atacar', dur: 0.6, need: 'rArm', run: c => {
+    { id: 'atacar', name: 'Atacar', dur: 0.6, need: 'rArm', run: c => {
       const p = 'pose.rArm.0', b = c.base(p);
       c.put(p, c.t0, b); c.put(p, c.t0 + c.d * 0.4, b - 150, 'saida'); c.put(p, c.t0 + c.d * 0.62, b + 25, 'entrada'); c.put(p, c.t1, b);
       if (has(c, 'body')) { const q = 'pose.body.1', bb = c.base(q); c.put(q, c.t0, bb); c.put(q, c.t0 + c.d * 0.4, bb + 18); c.put(q, c.t0 + c.d * 0.62, bb - 18); c.put(q, c.t1, bb); }
     } },
-    { id: 'dancar', name: '🕺 Dançar', dur: 3, need: 'rArm', run: c => {
+    { id: 'dancar', name: 'Dançar', dur: 3, need: 'rArm', run: c => {
       const n = Math.max(2, Math.round(c.d / 0.5));
       for (let i = 0; i <= n; i++) {
         const t = c.t0 + c.d * i / n, end = i === 0 || i === n, odd = i % 2;
@@ -262,7 +262,7 @@ window.ANIM = api => {
         c.put('y', t, c.base('y') + (end ? 0 : odd ? 0.12 : 0));
       }
     } },
-    { id: 'comemorar', name: '🎉 Comemorar', dur: 1.6, need: 'rArm', run: c => {
+    { id: 'comemorar', name: 'Comemorar', dur: 1.6, need: 'rArm', run: c => {
       const y = c.base('y'), n = 4;
       for (let i = 0; i <= n; i++) {
         const t = c.t0 + c.d * i / n, end = i === 0 || i === n;
@@ -271,44 +271,44 @@ window.ANIM = api => {
         c.put('pose.lArm.2', t, end ? c.base('pose.lArm.2') : 155 + (i % 2 ? -10 : 10));
       }
     } },
-    { id: 'olhar', name: '👀 Olhar em volta', dur: 2, need: 'head', run: c => { const p = 'pose.head.1', b = c.base(p); steps(c, p, [b, b + 45, b + 45, b - 45, b - 45, b]); } },
-    { id: 'apontar', name: '👉 Apontar', dur: 1.2, need: 'rArm', run: c => { const p = 'pose.rArm.0', b = c.base(p); c.put(p, c.t0, b); c.put(p, c.t0 + 0.25 * c.d, -90, 'saida'); c.put(p, c.t0 + 0.8 * c.d, -90); c.put(p, c.t1, b); } },
-    { id: 'cair', name: '😵 Cair', dur: 0.9, run: c => { const b = c.base('rx'); c.put('rx', c.t0, b); c.put('rx', c.t0 + c.d * 0.8, b - 90, 'entrada'); c.put('rx', c.t0 + c.d * 0.9, b - 84, 'saida'); c.put('rx', c.t1, b - 90, 'entrada'); } },
+    { id: 'olhar', name: 'Olhar em volta', dur: 2, need: 'head', run: c => { const p = 'pose.head.1', b = c.base(p); steps(c, p, [b, b + 45, b + 45, b - 45, b - 45, b]); } },
+    { id: 'apontar', name: 'Apontar', dur: 1.2, need: 'rArm', run: c => { const p = 'pose.rArm.0', b = c.base(p); c.put(p, c.t0, b); c.put(p, c.t0 + 0.25 * c.d, -90, 'saida'); c.put(p, c.t0 + 0.8 * c.d, -90); c.put(p, c.t1, b); } },
+    { id: 'cair', name: 'Cair', dur: 0.9, run: c => { const b = c.base('rx'); c.put('rx', c.t0, b); c.put('rx', c.t0 + c.d * 0.8, b - 90, 'entrada'); c.put('rx', c.t0 + c.d * 0.9, b - 84, 'saida'); c.put('rx', c.t1, b - 90, 'entrada'); } },
   ];
   const OBJ3D = [
-    { id: 'girar', name: '🔄 Girar', dur: 1, shift: ['ry'], run: c => { c.put('ry', c.t0, c.base('ry'), 'linear'); c.put('ry', c.t1, c.base('ry') + 360, 'suave'); } },
-    { id: 'aparecer', name: '✨ Aparecer', dur: 0.6, run: c => { c.put('scale', c.t0, 0.001); c.put('scale', c.t1, c.base('scale'), 'elastico'); } },
-    { id: 'sumir', name: '💨 Sumir', dur: 0.5, run: c => { c.put('scale', c.t0, c.base('scale')); c.put('scale', c.t1, 0.001, 'entrada'); } },
-    { id: 'quicar', name: '⚽ Quicar', dur: 1.2, run: c => { const y = c.base('y'); steps(c, 'y', [y, y + 1, y, y + 0.45, y, y + 0.12, y], 'suave'); } },
-    { id: 'flutuar', name: '🎈 Flutuar', dur: 2, run: c => { const y = c.base('y'); steps(c, 'y', [y, y + 0.25, y, y + 0.25, y]); } },
-    { id: 'tremer', name: '〰️ Tremer', dur: 0.6, run: c => jitter(c, 'x', 0.07) },
-    { id: 'crescer', name: '⬆️ Crescer', dur: 0.8, run: c => { c.put('scale', c.t0, c.base('scale')); c.put('scale', c.t1, c.base('scale') * 1.8, 'elastico'); } },
+    { id: 'girar', name: 'Girar', dur: 1, shift: ['ry'], run: c => { c.put('ry', c.t0, c.base('ry'), 'linear'); c.put('ry', c.t1, c.base('ry') + 360, 'suave'); } },
+    { id: 'aparecer', name: 'Aparecer', dur: 0.6, run: c => { c.put('scale', c.t0, 0.001); c.put('scale', c.t1, c.base('scale'), 'elastico'); } },
+    { id: 'sumir', name: 'Sumir', dur: 0.5, run: c => { c.put('scale', c.t0, c.base('scale')); c.put('scale', c.t1, 0.001, 'entrada'); } },
+    { id: 'quicar', name: 'Quicar', dur: 1.2, run: c => { const y = c.base('y'); steps(c, 'y', [y, y + 1, y, y + 0.45, y, y + 0.12, y], 'suave'); } },
+    { id: 'flutuar', name: 'Flutuar', dur: 2, run: c => { const y = c.base('y'); steps(c, 'y', [y, y + 0.25, y, y + 0.25, y]); } },
+    { id: 'tremer', name: 'Tremer', dur: 0.6, run: c => jitter(c, 'x', 0.07) },
+    { id: 'crescer', name: 'Crescer', dur: 0.8, run: c => { c.put('scale', c.t0, c.base('scale')); c.put('scale', c.t1, c.base('scale') * 1.8, 'elastico'); } },
   ];
   const TWO_D = [
     // tamanho quase zero + transparente (senão o contorno vira um pontinho preto)
-    { id: 'pop', name: '✨ Aparecer', dur: 0.5, run: c => {
+    { id: 'pop', name: 'Aparecer', dur: 0.5, run: c => {
       const k = sizeKey(c.L); c.put(k, c.t0, k === 'scale' ? 0.001 : 1); c.put(k, c.t1, c.base(k), 'elastico');
       c.put('opacity', c.t0, 0, 'constante'); c.put('opacity', c.t0 + c.d * 0.12, c.base('opacity'), 'linear');
     } },
-    { id: 'sumir2', name: '💨 Sumir', dur: 0.4, run: c => {
+    { id: 'sumir2', name: 'Sumir', dur: 0.4, run: c => {
       const k = sizeKey(c.L); c.put(k, c.t0, c.base(k)); c.put(k, c.t1, k === 'scale' ? 0.001 : 1, 'entrada');
       c.put('opacity', c.t0, c.base('opacity')); c.put('opacity', c.t0 + c.d * 0.88, c.base('opacity')); c.put('opacity', c.t1, 0, 'linear');
     } },
-    { id: 'pulsar', name: '💓 Pulsar', dur: 1.2, run: c => { const k = sizeKey(c.L), b = c.base(k); steps(c, k, [b, b * 1.12, b, b * 1.12, b]); } },
-    { id: 'tremer2', name: '〰️ Tremer', dur: 0.6, run: c => { jitter(c, 'x', c.W * 0.008); jitter(c, 'rot', 3); } },
-    { id: 'esq', name: '⬅️ Entrar pela esquerda', dur: 0.6, run: c => { c.put('x', c.t0, -c.W * 0.35); c.put('x', c.t1, c.base('x'), 'saida'); } },
-    { id: 'dir', name: '➡️ Entrar pela direita', dur: 0.6, run: c => { c.put('x', c.t0, c.W * 1.35); c.put('x', c.t1, c.base('x'), 'saida'); } },
-    { id: 'cima', name: '⬇️ Cair de cima', dur: 0.7, run: c => { c.put('y', c.t0, -c.H * 0.3); c.put('y', c.t1, c.base('y'), 'elastico'); } },
-    { id: 'giro2', name: '🔄 Girar', dur: 0.8, shift: ['rot'], run: c => { c.put('rot', c.t0, c.base('rot')); c.put('rot', c.t1, c.base('rot') + 360); } },
-    { id: 'fade', name: '🌫️ Aparecer aos poucos', dur: 0.8, run: c => { c.put('opacity', c.t0, 0); c.put('opacity', c.t1, c.base('opacity')); } },
+    { id: 'pulsar', name: 'Pulsar', dur: 1.2, run: c => { const k = sizeKey(c.L), b = c.base(k); steps(c, k, [b, b * 1.12, b, b * 1.12, b]); } },
+    { id: 'tremer2', name: 'Tremer', dur: 0.6, run: c => { jitter(c, 'x', c.W * 0.008); jitter(c, 'rot', 3); } },
+    { id: 'esq', name: 'Entrar pela esquerda', dur: 0.6, run: c => { c.put('x', c.t0, -c.W * 0.35); c.put('x', c.t1, c.base('x'), 'saida'); } },
+    { id: 'dir', name: 'Entrar pela direita', dur: 0.6, run: c => { c.put('x', c.t0, c.W * 1.35); c.put('x', c.t1, c.base('x'), 'saida'); } },
+    { id: 'cima', name: 'Cair de cima', dur: 0.7, run: c => { c.put('y', c.t0, -c.H * 0.3); c.put('y', c.t1, c.base('y'), 'elastico'); } },
+    { id: 'giro2', name: 'Girar', dur: 0.8, shift: ['rot'], run: c => { c.put('rot', c.t0, c.base('rot')); c.put('rot', c.t1, c.base('rot') + 360); } },
+    { id: 'fade', name: 'Aparecer aos poucos', dur: 0.8, run: c => { c.put('opacity', c.t0, 0); c.put('opacity', c.t1, c.base('opacity')); } },
   ];
   const CAMERA = [
-    { id: 'zoomin', name: '🔍 Aproximar', dur: 1.5, run: c => { c.put('dist', c.t0, c.base('dist')); c.put('dist', c.t1, c.base('dist') * 0.6); } },
-    { id: 'zoomout', name: '🔭 Afastar', dur: 1.5, run: c => { c.put('dist', c.t0, c.base('dist')); c.put('dist', c.t1, c.base('dist') * 1.6); } },
-    { id: 'orbita', name: '🌀 Girar em volta (¼)', dur: 3, shift: ['theta'], run: c => { c.put('theta', c.t0, c.base('theta')); c.put('theta', c.t1, c.base('theta') + Math.PI / 2); } },
-    { id: 'orbita360', name: '🌐 Volta completa', dur: 6, shift: ['theta'], run: c => { c.put('theta', c.t0, c.base('theta'), 'linear'); c.put('theta', c.t1, c.base('theta') + Math.PI * 2, 'linear'); } },
-    { id: 'subir', name: '🦅 Subir olhando de cima', dur: 2, run: c => { c.put('phi', c.t0, c.base('phi')); c.put('phi', c.t1, Math.min(1.3, c.base('phi') + 0.6)); } },
-    { id: 'tremor', name: '💥 Tremor', dur: 0.6, run: c => { jitter(c, 'tx', 0.05 * c.base('dist') / 6); jitter(c, 'ty', 0.04 * c.base('dist') / 6, 0.07); } },
+    { id: 'zoomin', name: 'Aproximar', dur: 1.5, run: c => { c.put('dist', c.t0, c.base('dist')); c.put('dist', c.t1, c.base('dist') * 0.6); } },
+    { id: 'zoomout', name: 'Afastar', dur: 1.5, run: c => { c.put('dist', c.t0, c.base('dist')); c.put('dist', c.t1, c.base('dist') * 1.6); } },
+    { id: 'orbita', name: 'Girar em volta (¼)', dur: 3, shift: ['theta'], run: c => { c.put('theta', c.t0, c.base('theta')); c.put('theta', c.t1, c.base('theta') + Math.PI / 2); } },
+    { id: 'orbita360', name: 'Volta completa', dur: 6, shift: ['theta'], run: c => { c.put('theta', c.t0, c.base('theta'), 'linear'); c.put('theta', c.t1, c.base('theta') + Math.PI * 2, 'linear'); } },
+    { id: 'subir', name: 'Subir olhando de cima', dur: 2, run: c => { c.put('phi', c.t0, c.base('phi')); c.put('phi', c.t1, Math.min(1.3, c.base('phi') + 0.6)); } },
+    { id: 'tremor', name: 'Tremor', dur: 0.6, run: c => { jitter(c, 'tx', 0.05 * c.base('dist') / 6); jitter(c, 'ty', 0.04 * c.base('dist') / 6, 0.07); } },
   ];
   // objeto câmera: movimentos de cinema na direção em que ela olha
   const camDir = L => { const y = (L.ry || 0) * Math.PI / 180, p = (L.rx || 0) * Math.PI / 180; return [-Math.sin(y) * Math.cos(p), Math.sin(p), -Math.cos(y) * Math.cos(p)]; };
@@ -317,13 +317,13 @@ window.ANIM = api => {
     ['x', 'y', 'z'].forEach((p, i) => { c.put(p, c.t0, c.base(p)); c.put(p, c.t1, c.base(p) + d[i] * dist); });
   };
   const CAMOBJ = [
-    { id: 'cavancar', name: '🎬 Avançar', dur: 2, shift: ['x', 'y', 'z'], run: c => dolly(c, 3) },
-    { id: 'crecuar', name: '🔙 Recuar', dur: 2, shift: ['x', 'y', 'z'], run: c => dolly(c, -3) },
-    { id: 'cpanesq', name: '↩️ Virar pra esquerda', dur: 2, shift: ['ry'], run: c => { c.put('ry', c.t0, c.base('ry')); c.put('ry', c.t1, c.base('ry') + 45); } },
-    { id: 'cpandir', name: '↪️ Virar pra direita', dur: 2, shift: ['ry'], run: c => { c.put('ry', c.t0, c.base('ry')); c.put('ry', c.t1, c.base('ry') - 45); } },
-    { id: 'csubir', name: '🦅 Subir', dur: 2, shift: ['y'], run: c => { c.put('y', c.t0, c.base('y')); c.put('y', c.t1, c.base('y') + 2); } },
-    { id: 'czoom', name: '🔍 Zoom na lente', dur: 1.5, run: c => { c.put('fov', c.t0, c.base('fov')); c.put('fov', c.t1, Math.max(10, c.base('fov') * 0.55)); } },
-    { id: 'ctremor', name: '💥 Tremor', dur: 0.6, run: c => { jitter(c, 'rz', 2.5); jitter(c, 'rx', 1.5, 0.07); } },
+    { id: 'cavancar', name: 'Avançar', dur: 2, shift: ['x', 'y', 'z'], run: c => dolly(c, 3) },
+    { id: 'crecuar', name: 'Recuar', dur: 2, shift: ['x', 'y', 'z'], run: c => dolly(c, -3) },
+    { id: 'cpanesq', name: 'Virar pra esquerda', dur: 2, shift: ['ry'], run: c => { c.put('ry', c.t0, c.base('ry')); c.put('ry', c.t1, c.base('ry') + 45); } },
+    { id: 'cpandir', name: 'Virar pra direita', dur: 2, shift: ['ry'], run: c => { c.put('ry', c.t0, c.base('ry')); c.put('ry', c.t1, c.base('ry') - 45); } },
+    { id: 'csubir', name: 'Subir', dur: 2, shift: ['y'], run: c => { c.put('y', c.t0, c.base('y')); c.put('y', c.t1, c.base('y') + 2); } },
+    { id: 'czoom', name: 'Zoom na lente', dur: 1.5, run: c => { c.put('fov', c.t0, c.base('fov')); c.put('fov', c.t1, Math.max(10, c.base('fov') * 0.55)); } },
+    { id: 'ctremor', name: 'Tremor', dur: 0.6, run: c => { jitter(c, 'rz', 2.5); jitter(c, 'rx', 1.5, 0.07); } },
   ];
   function actionsFor(id) {
     if (id === 'cam') return CAMERA;
@@ -354,16 +354,16 @@ window.ANIM = api => {
     };
     if (L && L.type !== 'backdrop') group('Ações de "' + L.name + '"', L.id);
     else box.append(h('div', { class: 'note' }, 'Selecione um jogador, mob, bloco, texto ou imagem no palco pra ver as ações dele.'));
-    box.append(h('h4', {}, '🎥 Câmeras'),
+    box.append(h('h4', {}, 'Câmeras'),
       h('div', { class: 'muted' }, 'Igual no Mine-imator: a câmera é um objeto na cena. Olhando por ela, WASD anda, arrastar olha em volta e a roda vai pra frente. Com "● Marcar ao mexer" ligado, cada posição vira quadro-chave.'),
-      h('div', { class: 'btns' }, h('button', { class: 'primary', onclick: api.addCamera }, '+ 🎥 Nova câmera'),
-        ...api.cameras().map(c => h('button', { class: api.viewId() === c.id ? 'on' : '', onclick: () => { api.select(c.id); api.setView(c.id); } }, '👁 ' + c.name)),
+      h('div', { class: 'btns' }, h('button', { class: 'primary', onclick: api.addCamera }, ICON('plus'), 'Nova câmera'),
+        ...api.cameras().map(c => h('button', { class: api.viewId() === c.id ? 'on' : '', onclick: () => { api.select(c.id); api.setView(c.id); } }, ICON('eye'), c.name)),
         api.viewId() ? h('button', { onclick: () => api.setView(null) }, 'Visão livre') : null));
     group('Visão livre (sem objeto câmera)', 'cam');
     box.append(h('h4', {}, 'Como funciona'),
       h('div', { class: 'muted' }, '1. Arraste o cursor vermelho da linha do tempo até um momento.  2. Mexa em alguém (mover, girar, pose) ou use uma ação pronta.  3. Aperte ▶ pra ver. Cada ◆ é um quadro-chave: arraste pra mudar o tempo, clique pra escolher a curva, Del apaga.'),
       h('div', { class: 'muted' }, '● Marcar ao mexer: ligado, tudo que você mexe no palco já vira ◆ sozinho. Desligue pra arrumar a cena sem criar quadros.'),
-      h('div', { class: 'muted' }, '👁 Visão livre se move no vídeo: ligado, a visão livre também anima (aproximar, girar em volta...). Desligado, ela fica parada onde você deixou. Os objetos 🎥 câmera animam sempre.'));
+      h('div', { class: 'muted' }, 'Visão livre se move no vídeo: ligado, a visão livre também anima (aproximar, girar em volta...). Desligado, ela fica parada onde você deixou. Os objetos câmera animam sempre.'));
     return box;
   }
 
@@ -388,7 +388,7 @@ window.ANIM = api => {
     loopCb.addEventListener('change', () => { A().loop = loopCb.checked; });
     easeSel = h('select', { title: 'Como o movimento chega até este quadro-chave' }, Object.entries(EASE_NAMES).map(([k, v]) => h('option', { value: k }, v)));
     easeSel.addEventListener('change', () => { const k = curKey(); if (k) setEase(k.id, k.t, easeSel.value); });
-    delBtn = h('button', { title: 'Apagar o quadro-chave selecionado (Del)', onclick: deleteKey }, '✕ Tirar marca');
+    delBtn = h('button', { title: 'Apagar o quadro-chave selecionado (Del)', onclick: deleteKey }, 'Tirar marca');
     easeLbl = h('label', { class: 'tl-opt tl-ease' }, 'Chegar ', h('span', { class: 'lbl-sm' }, 'até '), 'aqui:', easeSel);
     tl.append(h('div', { class: 'tl-bar' },
       h('div', { class: 'tl-line' },
@@ -398,13 +398,13 @@ window.ANIM = api => {
         h('button', { title: 'Próximo quadro (.)', onclick: () => setTime(A().t + 1 / A().fps) }, '▶︎'),
         clockEl,
         h('label', { class: 'tl-opt', title: 'Duração total da animação' }, 'de ', durIn, ' s'), fpsSel,
-        h('label', { class: 'tl-opt', title: 'Repetir ao tocar' }, loopCb, '🔁')),
+        h('label', { class: 'tl-opt', title: 'Repetir ao tocar' }, loopCb, 'Repetir')),
       h('div', { class: 'tl-line' },
         h('button', { title: 'Marcar quadro-chave do selecionado no tempo atual (K)', onclick: () => markKey(api.selLayer() ? api.selLayer().id : 'cam') }, '◆ Marcar'),
         delBtn, easeLbl,
         h('span', { class: 'tl-opts' },
           h('label', { class: 'tl-opt rec', title: 'Ligado: quando você move, gira ou muda a pose de algo no palco, já vira um quadro-chave (◆) no tempo do cursor, sem precisar apertar Marcar.\nDesligado: dá pra arrumar a cena à vontade; só marca quando você aperta ◆ Marcar.' }, recCb, '● Marcar ao mexer'),
-          h('label', { class: 'tl-opt', title: 'Ligado: a visão livre também segue os quadros-chave dela (linha 👁 Visão livre), e mexer a visão marca quadros.\nDesligado: a visão livre fica parada onde você deixar durante o vídeo todo.' }, camCb, '👁 Visão livre se move no vídeo')))));
+          h('label', { class: 'tl-opt', title: 'Ligado: a visão livre também segue os quadros-chave dela (linha Visão livre), e mexer a visão marca quadros.\nDesligado: a visão livre fica parada onde você deixar durante o vídeo todo.' }, camCb, 'Visão livre se move no vídeo')))));
     cv = h('canvas', { class: 'tl-canvas' });
     rowsEl = h('div', { class: 'tl-rows' }, cv);
     tl.append(rowsEl);
@@ -419,7 +419,7 @@ window.ANIM = api => {
   }
   function computeRows() {
     const tracks = A().tracks;
-    rows = [{ id: 'cam', name: '👁 Visão livre' }];
+    rows = [{ id: 'cam', name: 'Visão livre' }];
     for (const L of [...S.layers].reverse()) if (L.type !== 'backdrop' || tracks[L.id]) rows.push({ id: L.id, name: api.layerName(L) });
   }
   const xOf = t => LBL + 10 + (t / A().dur) * (cv.clientWidth - LBL - 20);
@@ -537,7 +537,7 @@ window.ANIM = api => {
     gf.value = 15;
     // por qual câmera filmar: a que está no palco, senão a primeira câmera da cena
     const cams = api.cameras();
-    const camSel = h('select', {}, h('option', { value: '' }, '👁 Visão livre'), cams.map(c => h('option', { value: c.id }, '🎥 ' + c.name)));
+    const camSel = h('select', {}, h('option', { value: '' }, 'Visão livre'), cams.map(c => h('option', { value: c.id }, c.name)));
     camSel.value = api.viewId() || (cams[0] ? cams[0].id : '');
     const camRow = h('div', { class: 'row' }, h('label', {}, 'Filmar por'), camSel);
     camRow.hidden = !cams.length;
@@ -549,7 +549,7 @@ window.ANIM = api => {
     const msg = h('div', { class: 'muted' }, `${an.dur.toFixed(1)} s · ${an.fps} quadros/s`);
     const go = h('button', { class: 'primary' }, 'Exportar');
     const cancel = h('button', {}, 'Fechar');
-    const dlg = h('div', { class: 'modal' }, h('div', { class: 'modal-box' }, h('h3', {}, '🎬 Exportar animação'),
+    const dlg = h('div', { class: 'modal' }, h('div', { class: 'modal-box' }, h('h3', {}, 'Exportar animação'),
       h('div', { class: 'row' }, h('label', {}, 'Formato'), fmt), camRow, vRow, ...gRows, msg, bar, h('div', { class: 'btns end' }, cancel, go)));
     sync();
     document.body.append(dlg);

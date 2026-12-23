@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../index.html" title="Voltar para a tela inicial"><img class="brand-mark" src="../img/face.png" alt="">GsAnim<b>Maker</b><span class="brand-sub">editor de animações</span></a>
+  <a class="brand" href="../index.html" title="Voltar para a tela inicial"><img class="brand-mark" src="../img/face.png" alt="">GsAnim<b>Maker</b></a>
   <div class="tb-group">
     <div class="seg fmt">
       <button data-format="wide" title="Vídeo deitado (1280×720)"><span class="fmt-ico wide"></span>Vídeo</button>
@@ -33,15 +33,15 @@
     <button id="btnCam" title="Voltar a câmera ao normal">⌖<span class="lbl"> Câmera padrão</span></button>
   </div>
   <div class="tb-group tb-end">
-    <button id="btnFile" class="file-btn" title="Arquivo: novo, abrir, salvar, PNG" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2 4v10h14V9z"/></svg><span class="lbl">Arquivo</span></button>
-    <button id="btnExport" class="primary">🎬<span class="lbl-sm"> Exportar vídeo</span></button>
+    <button id="btnFile" class="file-btn" title="Arquivo: novo, abrir, salvar, PNG" aria-haspopup="menu" aria-expanded="false"><i data-icon="folder"></i><span class="lbl">Arquivo</span></button>
+    <button id="btnExport" class="primary"><i data-icon="film"></i><span class="lbl-sm">Exportar vídeo</span></button>
   </div>
   <div class="file-menu" id="fileMenu" role="menu" hidden>
-    <button id="btnNew" role="menuitem">📄 Novo projeto</button>
-    <button id="btnOpen" role="menuitem">📂 Abrir projeto…</button>
-    <button id="btnSave" role="menuitem">💾 Salvar projeto</button>
+    <button id="btnNew" role="menuitem"><i data-icon="file"></i>Novo projeto</button>
+    <button id="btnOpen" role="menuitem"><i data-icon="open"></i>Abrir projeto…</button>
+    <button id="btnSave" role="menuitem"><i data-icon="save"></i>Salvar projeto</button>
     <hr>
-    <button id="btnExportJpg" role="menuitem" title="Salvar só o quadro atual como imagem">🖼 Salvar PNG do quadro</button>
+    <button id="btnExportJpg" role="menuitem" title="Salvar só o quadro atual como imagem"><i data-icon="image"></i>Salvar PNG do quadro</button>
   </div>
 </header>
 
@@ -87,6 +87,7 @@
     <button data-panel="props" title="Ajustes do que está selecionado (I)"><svg viewBox="0 0 24 24"><path d="M3 5h10v2H3zM17 5h4v2h-4zM13 3h2v6h-2zM3 11h4v2H3zM11 11h10v2H11zM7 9h2v6H7zM3 17h12v2H3zM19 17h2v2h-2zM15 15h2v6h-2z"/></svg>Ajustes</button>
     <button data-panel="layers" title="Lista de camadas (L)"><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7zm-7.8 8.6L12 14.5l7.8-3.9L22 11.7l-10 5-10-5zm0 4.6L12 19.1l7.8-3.9 2.2 1.1-10 5-10-5z"/></svg>Camadas</button>
     <span class="rail-grow"></span>
+    <button id="btnHelp" title="Atalhos e dicas (?)"><i data-icon="help"></i>Ajuda</button>
     <button id="btnFull" title="Tela cheia (F)"><svg viewBox="0 0 24 24"><path d="M3 3h7v2H5v5H3zM14 3h7v7h-2V5h-5zM3 14h2v5h5v2H3zM19 14h2v7h-7v-2h5z"/></svg>Tela cheia</button>
   </nav>
 </main>
@@ -96,11 +97,14 @@
 
 <script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
 <script>window.THREE || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>')</script>
+<script src="../js/icons.js"></script>
 <script src="../js/mc-paths.js"></script>
 <script src="../js/mc-textures.js" onerror="window.MC_TEX = null"></script>
 <script src="../js/pixel.js"></script>
 <script src="../js/mobs.js"></script>
 <script src="../js/jar.js"></script>
+<script src="../js/skinlib.js"></script>
+<script src="../js/fx.js"></script>
 <script src="js/scene3d.js"></script>
 <script src="js/encoders.js"></script>
 <script src="js/anim.js"></script>

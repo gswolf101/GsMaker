@@ -17,6 +17,7 @@ const R3 = (() => {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(1);
     renderer.setClearColor(0x000000, 0);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     camera = new THREE.PerspectiveCamera(45, w / h, 0.05, 500);
     resize(w, h);
   }
@@ -288,6 +289,44 @@ const R3 = (() => {
     armGroup.add(holder);
   }
 
+
+  // ---------- Bloco de luz ----------
+  // lâmpada 3D: um cubo brilhante (ou invisível) que vira uma luz de ponto em todas as outras camadas
+  const LAMP_C = 0.3, SHADOW_RES = /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent) ? 512 : 1024;
+  function buildLamp(L) {
+    const g = new THREE.Group(), c = new THREE.Color(L.color || '#ffd9a0');
+    const m = new THREE.Mesh(new THREE.BoxGeometry(LAMP_C * 2, LAMP_C * 2, LAMP_C * 2), new THREE.MeshBasicMaterial({ color: c.clone().lerp(new THREE.Color(0xffffff), 0.55) }));
+    m.position.y = LAMP_C; m.visible = L.show !== false; m.userData.noShadow = true;
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: c.clone().multiplyScalar(0.45) }));
+    edges.position.y = LAMP_C; edges.visible = m.visible; edges.raycast = () => {};
+    g.add(m, edges);
+    return g;
+  }
+  function shadowFlags(root, on) {
+    root.traverse(o => { if (o.isMesh) { o.castShadow = on && !o.userData.noShadow; o.receiveShadow = on; } });
+  }
+  // cria/atualiza, na cena desta camada, uma luz de ponto para cada bloco de luz
+  function syncLamps(e, lamps, ctx) {
+    if (!e.lampLights) e.lampLights = new Map();
+    const ids = new Set(lamps.map(l => l.id));
+    for (const [id, pl] of e.lampLights) if (!ids.has(id)) { e.scene.remove(pl); if (pl.shadow) pl.shadow.dispose(); e.lampLights.delete(id); }
+    for (const l of lamps) {
+      const le = entryFor(l, ctx); applyTransform(l, le, ctx.light);
+      let pl = e.lampLights.get(l.id);
+      if (!pl) { pl = new THREE.PointLight(0xffffff, 1, 10, 1.2); e.scene.add(pl); e.lampLights.set(l.id, pl); }
+      pl.color.set(l.color || '#ffd9a0');
+      pl.intensity = l.power === undefined ? 1.7 : l.power;
+      pl.distance = l.range || 10;
+      if (pl.castShadow !== !!l.shadow) pl.castShadow = !!l.shadow;
+      if (pl.castShadow) {
+        const s = pl.shadow;
+        if (s.mapSize.x !== SHADOW_RES) { s.mapSize.set(SHADOW_RES, SHADOW_RES); if (s.map) { s.map.dispose(); s.map = null; } }
+        s.camera.near = 0.08; s.camera.far = pl.distance; s.bias = -0.0015; s.normalBias = 0.025;
+      }
+      pl.position.copy(le.root.localToWorld(new THREE.Vector3(0, LAMP_C, 0)));
+    }
+  }
+
   // ---------- Cena por camada ----------
   function makeScene() {
     const scene = new THREE.Scene();
@@ -314,6 +353,7 @@ const R3 = (() => {
     if (L.type === 'player') key = JSON.stringify([gen, L.skin, ctx.skinReady(L), L.slim, L.hurt, L.held, L.heldAngle, L.heldScale, L.heldTwist]);
     else if (L.type === 'mob') key = JSON.stringify([gen, L.mob, L.hurt, L.held, L.heldAngle, L.heldScale, L.heldTwist]);
     else if (L.type === 'item3d') key = JSON.stringify([gen, L.item]);
+    else if (L.type === 'lamp') key = JSON.stringify([gen, 'lamp', L.show, L.color]);
     else if (L.type === 'camera') key = 'camera';
     else key = gen + JSON.stringify(L.blocks);
     if (key !== e.key) {
@@ -335,6 +375,8 @@ const R3 = (() => {
         const p = buildModel(m, MOBS.textures(m), L.hurt);
         if (m.held) hold(p);
         e.root = p.root; e.parts = p.parts;
+      } else if (L.type === 'lamp') {
+        e.root = buildLamp(L);
       } else if (L.type === 'item3d') {
         e.root = buildItem3D(ctx.item(L.item));
       } else if (L.type === 'camera') {
@@ -402,6 +444,10 @@ const R3 = (() => {
   function render(L, out, ctx, others = [], rect = null) {
     const e = entryFor(L, ctx);
     applyTransform(L, e, ctx.light);
+    const lamps = (ctx.lamps || []).filter(l => l !== L), shadowOn = lamps.some(l => l.shadow);
+    syncLamps(e, lamps, ctx);
+    if (shadowOn) shadowFlags(e.root, true);
+    const moved = [];
     const dom = renderer.domElement, [x, y, w, h] = rect || [0, 0, dom.width, dom.height];
     const g = out.getContext('2d');
     g.clearRect(0, 0, out.width, out.height);
@@ -414,10 +460,12 @@ const R3 = (() => {
       const oe = entryFor(O, ctx);
       applyTransform(O, oe, ctx.light);
       colorWrite(oe.root, false);
-      renderer.render(oe.scene, camera);
-      colorWrite(oe.root, true);
+      if (shadowOn && O.type !== 'lamp') { // com sombras, os outros entram na cena desta camada (só profundidade) e projetam sombra nela
+        shadowFlags(oe.root, true); e.scene.add(oe.root); moved.push(oe);
+      } else { renderer.render(oe.scene, camera); colorWrite(oe.root, true); }
     }
     renderer.render(e.scene, camera);
+    for (const oe of moved) { colorWrite(oe.root, true); oe.scene.add(oe.root); }
     renderer.setScissorTest(false);
     g.drawImage(dom, x, y, w, h, x, y, w, h);
   }
@@ -466,6 +514,14 @@ const R3 = (() => {
     return hits[0] || null;
   }
   // ponto do raio num plano que passa por p e encara a câmera
+  // ponto do raio no plano horizontal (chão) à altura de p; null se o raio quase não toca o chão
+  function groundPoint(p, nx, ny) {
+    setRay(nx, ny);
+    if (Math.abs(ray.ray.direction.y) < 0.04) return null;
+    const out = new THREE.Vector3();
+    if (!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -p.y), out)) return null;
+    return out.distanceTo(ray.ray.origin) > 120 ? null : out;
+  }
   function planePoint(p, nx, ny) {
     setRay(nx, ny);
     const n = new THREE.Vector3(); camera.getWorldDirection(n);
@@ -596,5 +652,5 @@ const R3 = (() => {
     return { r, u };
   }
 
-  return { init, reset, prepare, resize, updateCamera, viewFrom, viewPose, render, drop, pick, planePoint, groundCell, screenBox, cameraBasis, spriteMesh, localToWorld, pickPart, gizmo, rotateBy, partBox, arcPoint, poseStart, arcPose };
+  return { init, reset, prepare, resize, updateCamera, viewFrom, viewPose, render, drop, pick, planePoint, groundPoint, groundCell, screenBox, cameraBasis, spriteMesh, localToWorld, pickPart, gizmo, rotateBy, partBox, arcPoint, poseStart, arcPose };
 })();

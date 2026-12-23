@@ -33,14 +33,14 @@ $ErrorActionPreference = 'Continue'
 # ---------- 1. o site vai dentro do APK ----------
 $WWW = "$W\assets\www"
 Copy-Item "$REPO\index.html" $WWW
-foreach ($d in 'css', 'img', 'js', 'thumb', 'anim') { Copy-Item -Recurse "$REPO\$d" "$WWW\$d" }
+foreach ($d in 'css', 'img', 'js', 'thumb', 'anim', 'skin') { Copy-Item -Recurse "$REPO\$d" "$WWW\$d" }
 # texturas da Mojang (arquivo local) nunca entram no APK
 Remove-Item -Force "$WWW\js\mc-textures.js" -ErrorAction SilentlyContinue
 # Three.js dentro do app, pra abrir sem depender do CDN
 $THREE = "$CACHE\three-0.149.0.min.js"
 if (-not (Test-Path $THREE)) { Invoke-WebRequest 'https://unpkg.com/three@0.149.0/build/three.min.js' -OutFile $THREE -UseBasicParsing }
 Copy-Item $THREE "$WWW\js\three.min.js"
-foreach ($pagina in "$WWW\thumb\index.html", "$WWW\anim\index.html") {
+foreach ($pagina in "$WWW\thumb\index.html", "$WWW\anim\index.html", "$WWW\skin\index.html") {
   $html = [IO.File]::ReadAllText($pagina)
   $html = $html.Replace('https://unpkg.com/three@0.149.0/build/three.min.js', '../js/three.min.js')
   [IO.File]::WriteAllText($pagina, $html, (New-Object Text.UTF8Encoding $false))

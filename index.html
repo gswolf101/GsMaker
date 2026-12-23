@@ -2,43 +2,56 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>GsMaker · thumbs e animações de Minecraft</title>
+<title>GsMaker · thumbs, animações e skins de Minecraft</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0e10">
-<meta name="description" content="Escolha entre o GsThumbMaker (thumbnails) e o GsAnimMaker (animações) no estilo Minecraft, direto no navegador.">
+<meta name="theme-color" content="#121214">
+<meta name="description" content="Thumbs, animações e skins no estilo Minecraft, direto no navegador ou no celular. Feito pelo GsWolf101.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<header class="brand"><img src="img/face.png" alt="">Gs<b>Maker</b></header>
-
 <main>
-  <h1>O que você vai criar <span>hoje?</span></h1>
-  <p class="sub">Dois editores no estilo Minecraft, direto no navegador.</p>
+  <header class="intro">
+    <canvas class="skin" id="skin" width="16" height="32" role="img" aria-label="Boneco do GsWolf101"></canvas>
+    <div>
+      <p class="logo"><img src="img/face.png" alt="">GsMaker</p>
+      <h1>Ferramentas pros meus vídeos de Minecraft</h1>
+      <p class="sub">Monte a thumb, anime a cena e pinte a skin. Roda no navegador e no celular, sem instalar nada.</p>
+    </div>
+  </header>
 
-  <div class="stage">
-    <canvas class="skin" id="skin" width="16" height="32" role="img" aria-label="Skin do GsWolf101"></canvas>
-    <nav class="cards" aria-label="Editores">
-      <a class="card" href="thumb/index.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zm2 2v9.6l4-4 3 3 4-5 3 4V6zm3 1.5a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6z"/></svg>
-        <h2>GsThumb<b>Maker</b></h2>
-        <p>Monte a cena em 3D, ponha texto e efeitos e exporte em PNG ou JPG.</p>
-        <span class="go">Criar thumb →</span>
-      </a>
-      <a class="card" href="anim/index.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zm2 2v12h12V6zm3 2l7 4-7 4z"/></svg>
-        <h2>GsAnim<b>Maker</b></h2>
-        <p>Anime com linha do tempo e exporte em MP4, WebM ou GIF.</p>
-        <span class="go">Criar animação →</span>
-      </a>
-    </nav>
-  </div>
+  <nav class="cards" aria-label="Editores">
+    <a class="card" href="thumb/index.html">
+      <img src="img/preview-thumb.jpg" alt="" width="640" height="360">
+      <span class="txt">
+        <h2>Thumb</h2>
+        <p>Jogador, blocos, mobs e texto em 3D, prontos pro YouTube ou pro Shorts.</p>
+        <small>PNG · JPG</small>
+      </span>
+    </a>
+    <a class="card" href="anim/index.html">
+      <img src="img/preview-anim.jpg" alt="" width="640" height="360">
+      <span class="txt">
+        <h2>Animação</h2>
+        <p>Linha do tempo com quadros-chave e animações prontas: andar, pular, acenar.</p>
+        <small>MP4 · WebM · GIF</small>
+      </span>
+    </a>
+    <a class="card" href="skin/index.html">
+      <img src="img/preview-skin.jpg" alt="" width="640" height="360">
+      <span class="txt">
+        <h2>Skin</h2>
+        <p>Pinte direto no boneco 3D e use a skin na thumb ou na animação.</p>
+        <small>PNG 64×64</small>
+      </span>
+    </a>
+  </nav>
 </main>
 
-<footer><img src="img/face.png" alt="">feito por GsWolf101</footer>
+<footer>Feito por GsWolf101</footer>
 
 <script>
 // boneco de frente, montado a partir da skin (64×64): [origem x, y, largura, altura, destino x, y]
